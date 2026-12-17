@@ -489,9 +489,9 @@ MonoBehaviour:
   moveSpeed: 3
   stopDistance: 2.5
   firePoint: {fileID: 1308400347}
-  bulletPrefab: {fileID: 1624535314990984583, guid: eabe93eb93c0d89489c0aa52af106c52, type: 3}
+  projectilePrefab: {fileID: 2634361109001425831, guid: eabe93eb93c0d89489c0aa52af106c52, type: 3}
   shootDistance: 6
-  fireRate: 1
+  shootCooldown: 1
   visionRadius: 8
   playerLayer:
     serializedVersion: 2
@@ -863,10 +863,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf9752493d7462c4d9ff384737cd1011, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 6
+  moveSpeed: 6
   firePoint: {fileID: 1861874666}
-  projectilePrefab: {fileID: 1624535314990984583, guid: eabe93eb93c0d89489c0aa52af106c52, type: 3}
-  attackCooldown: 0.3
+  projectilePrefab: {fileID: 2634361109001425831, guid: eabe93eb93c0d89489c0aa52af106c52, type: 3}
+  shootCooldown: 0.3
 --- !u!61 &441288861
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -967,7 +967,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 441288860}
-        m_TargetAssemblyTypeName: PlayerController, Assembly-CSharp
+        m_TargetAssemblyTypeName: TopDownCombat.Player, Assembly-CSharp
         m_MethodName: OnMove
         m_Mode: 0
         m_Arguments:
@@ -983,7 +983,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 441288860}
-        m_TargetAssemblyTypeName: PlayerController, Assembly-CSharp
+        m_TargetAssemblyTypeName: TopDownCombat.Player, Assembly-CSharp
         m_MethodName: OnShoot
         m_Mode: 0
         m_Arguments:
@@ -999,7 +999,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 441288860}
-        m_TargetAssemblyTypeName: PlayerController, Assembly-CSharp
+        m_TargetAssemblyTypeName: TopDownCombat.Player, Assembly-CSharp
         m_MethodName: OnAim
         m_Mode: 0
         m_Arguments:
@@ -1098,8 +1098,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 3
-  currentHealth: 0
-  deathDelay: 0.5
+  restartDelay: 0.5
   hitSfx: {fileID: 8300000, guid: 96248b9cfa994d645ab0cfc14536731d, type: 3}
 --- !u!82 &441288867
 AudioSource:
@@ -28447,9 +28446,9 @@ MonoBehaviour:
   moveSpeed: 3
   stopDistance: 2.5
   firePoint: {fileID: 1355589510}
-  bulletPrefab: {fileID: 1624535314990984583, guid: eabe93eb93c0d89489c0aa52af106c52, type: 3}
+  projectilePrefab: {fileID: 2634361109001425831, guid: eabe93eb93c0d89489c0aa52af106c52, type: 3}
   shootDistance: 6
-  fireRate: 1
+  shootCooldown: 1
   visionRadius: 8
   playerLayer:
     serializedVersion: 2
@@ -28822,9 +28821,9 @@ MonoBehaviour:
   moveSpeed: 3
   stopDistance: 2.5
   firePoint: {fileID: 490170579}
-  bulletPrefab: {fileID: 1624535314990984583, guid: eabe93eb93c0d89489c0aa52af106c52, type: 3}
+  projectilePrefab: {fileID: 2634361109001425831, guid: eabe93eb93c0d89489c0aa52af106c52, type: 3}
   shootDistance: 6
-  fireRate: 1
+  shootCooldown: 1
   visionRadius: 8
   playerLayer:
     serializedVersion: 2
