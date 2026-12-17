@@ -1,19 +1,15 @@
 # TopDown Combat Prototype
 
-A small top-down shooter prototype made with Unity. It focuses on the core of combat: moving, aiming, shooting, simple enemies and hit feedback.
+A small top-down shooter made with Unity. Aim with the mouse, shoot the enemies and use the walls to stay out of their sight.
+
+<img src="Docs/screenshot.png" width="600" alt="Gameplay: the player aiming at two enemies inside a house">
 
 ## Features
 
-- Top-down movement and mouse aiming
-- Projectiles with a cooldown
-- Enemies that chase and shoot when they can see you; walls block their view
-- Hit feedback: color flash, sound, camera shake and a short freeze
-
-## Controls
-
-- **WASD:** move
-- **Mouse:** aim
-- **Left click:** shoot
+- Move with WASD, aim with the mouse, shoot with the left button
+- Enemies chase and shoot when they can see you
+- Walls stop projectiles and block enemy vision
+- Hits flash, shake the camera and freeze the game for a moment
 
 ## Getting started
 
@@ -24,13 +20,25 @@ A small top-down shooter prototype made with Unity. It focuses on the core of co
 ## Project structure
 
 ```
-Assets/Scripts/
-├── Camera/      CameraControl (follow, shake, freeze)
-├── Characters/  Character (base) > Player, Enemy
-├── Combat/      Projectile
-├── Health/      Health (base) > PlayerHealth, EnemyHealth
-└── UI/          PlayerHealthUI
+Assets/
+├── Prefabs/         Projectile
+├── Scenes/          SampleScene
+├── Scripts/
+│   ├── Camera/      CameraControl (follow, shake, freeze)
+│   ├── Characters/  Character (base) > Player, Enemy
+│   ├── Combat/      Projectile
+│   ├── Health/      Health (base) > PlayerHealth, EnemyHealth
+│   └── UI/          PlayerHealthUI
+├── Sound/
+└── Sprites/
 ```
 
-`Character` handles moving, aiming and shooting. `Player` drives it with input, `Enemy` with simple AI.
-`Health` handles damage and hit feedback. Its subclasses only decide what happens on death.
+`Character` handles moving, aiming and shooting. `Player` controls it with input, `Enemy` with simple AI.
+
+## Adding an enemy
+
+1. Duplicate an `Enemy` object in the `SampleScene` scene and move it where you want.
+2. Change its speed, distances and shoot cooldown on the `Enemy` component.
+3. Change its health on the `EnemyHealth` component.
+
+Keep the `Enemy` tag on the object, otherwise the player's projectiles won't hurt it.
