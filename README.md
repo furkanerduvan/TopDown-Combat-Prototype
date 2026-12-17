@@ -17,5 +17,4 @@ Health & damage system
 Unity 6000.0.40f1
 
 C#
-
 Input System
