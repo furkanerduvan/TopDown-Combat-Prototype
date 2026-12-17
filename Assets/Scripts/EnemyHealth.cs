@@ -32,8 +32,10 @@ public class EnemyHealth : MonoBehaviour
         currentHealth -= dmg;
 
         if (cam != null)
+        {
             cam.Shake(0.12f, 0.2f);
             cam.HitPause(0.05f);
+        }
 
         if (audioSource != null && hitSfx != null)
             audioSource.PlayOneShot(hitSfx);

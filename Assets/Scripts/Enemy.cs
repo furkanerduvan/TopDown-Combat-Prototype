@@ -25,6 +25,8 @@ public class Enemy : MonoBehaviour
 
     void FixedUpdate()
     {
+        player = null; // Forget the player until it is seen again.
+
         Collider2D detectedPlayer = Physics2D.OverlapCircle(transform.position, visionRadius, playerLayer);
         if (!detectedPlayer) return;
 

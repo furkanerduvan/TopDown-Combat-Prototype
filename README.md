@@ -14,7 +14,7 @@ Basic enemy AI
 Health & damage system
 
 ## Tech
-Unity 6000.0.40f1
+Unity 2022.3.62f3
 
 C#
 

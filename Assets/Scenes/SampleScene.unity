@@ -498,7 +498,7 @@ MonoBehaviour:
     m_Bits: 64
   wallLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 256
 --- !u!114 &355119008
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28456,7 +28456,7 @@ MonoBehaviour:
     m_Bits: 64
   wallLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 256
 --- !u!82 &1580264857
 AudioSource:
   m_ObjectHideFlags: 0
@@ -28831,7 +28831,7 @@ MonoBehaviour:
     m_Bits: 64
   wallLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 256
 --- !u!114 &2035146239
 MonoBehaviour:
   m_ObjectHideFlags: 0

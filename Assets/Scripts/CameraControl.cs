@@ -7,6 +7,9 @@ public class CameraControl : MonoBehaviour
     public Vector3 offset;
 
     private Vector3 shakeOffset;
+    private Coroutine shakeRoutine;
+    private Coroutine hitPauseRoutine;
+    private float hitPauseEnd;
 
     void LateUpdate()
     {
@@ -17,13 +20,15 @@ public class CameraControl : MonoBehaviour
 
     public void Shake(float duration = 0.1f, float strength = 0.15f)
     {
-        StopAllCoroutines();
-        StartCoroutine(DoShake(duration, strength));
+        if (shakeRoutine != null) StopCoroutine(shakeRoutine);
+        shakeRoutine = StartCoroutine(DoShake(duration, strength));
     }
 
     public void HitPause(float duration)
     {
-        StartCoroutine(HitStop(duration));
+        // A second hit extends the running pause instead of starting another one.
+        hitPauseEnd = Mathf.Max(hitPauseEnd, Time.realtimeSinceStartup + duration);
+        if (hitPauseRoutine == null) hitPauseRoutine = StartCoroutine(HitStop());
     }
 
     IEnumerator DoShake(float duration, float strength)
@@ -39,12 +44,12 @@ public class CameraControl : MonoBehaviour
 
         shakeOffset = Vector3.zero;
     }
-    IEnumerator HitStop(float duration)
-    {
-        float originalTime = Time.timeScale;
-        Time.timeScale = 0f;
-        yield return new WaitForSecondsRealtime(duration);
-        Time.timeScale = originalTime;
-    }
 
+    IEnumerator HitStop()
+    {
+        Time.timeScale = 0f;
+        while (Time.realtimeSinceStartup < hitPauseEnd) yield return null;
+        Time.timeScale = 1f;
+        hitPauseRoutine = null;
+    }
 }

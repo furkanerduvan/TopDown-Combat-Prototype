@@ -10,7 +10,7 @@ public class PlayerController : MonoBehaviour
     public float attackCooldown = 0.3f;
 
     private Vector2 moveInput;
-    private Vector2 mousePos;
+    private Vector2 mouseScreenPos;
     private SpriteRenderer sr;
     private Rigidbody2D rb;
     private Camera cam;
@@ -30,6 +30,10 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        if (cam == null) return;
+
+        // Converted every frame because the camera moves with the player.
+        Vector2 mousePos = cam.ScreenToWorldPoint(mouseScreenPos);
         Vector2 dir = mousePos - rb.position;
         float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
         transform.rotation = Quaternion.Euler(0, 0, angle);
@@ -44,8 +48,8 @@ public class PlayerController : MonoBehaviour
 
     public void OnAim(InputAction.CallbackContext context)
     {
-        if (!context.performed || cam == null) return;
-        mousePos = cam.ScreenToWorldPoint(context.ReadValue<Vector2>());
+        if (!context.performed) return;
+        mouseScreenPos = context.ReadValue<Vector2>();
     }
 
     public void OnShoot(InputAction.CallbackContext context)
